@@ -87,6 +87,28 @@ public class Booking {
     @Column(nullable = false)
     private LocalDateTime createdAt = LocalDateTime.now();
 
+    @Column
+    private LocalDateTime paymentVerifiedAt;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 30)
+    private RefundStatus refundStatus = RefundStatus.NONE;
+
+    @Column(length = 80)
+    private String refundReference;
+
+    @Column
+    private LocalDateTime refundRequestedAt;
+
+    @Column
+    private LocalDateTime refundSettledAt;
+
+    @Column(length = 40)
+    private String pinVerifiedBy;
+
+    @Column(length = 255)
+    private String cancellationReason;
+
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
     public ChargerStation getCharger() { return charger; }
@@ -135,4 +157,18 @@ public class Booking {
     public void setReviewed(Boolean reviewed) { this.reviewed = reviewed; }
     public LocalDateTime getCreatedAt() { return createdAt; }
     public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
+    public LocalDateTime getPaymentVerifiedAt() { return paymentVerifiedAt; }
+    public void setPaymentVerifiedAt(LocalDateTime paymentVerifiedAt) { this.paymentVerifiedAt = paymentVerifiedAt; }
+    public RefundStatus getRefundStatus() { return refundStatus; }
+    public void setRefundStatus(RefundStatus refundStatus) { this.refundStatus = refundStatus; }
+    public String getRefundReference() { return refundReference; }
+    public void setRefundReference(String refundReference) { this.refundReference = refundReference; }
+    public LocalDateTime getRefundRequestedAt() { return refundRequestedAt; }
+    public void setRefundRequestedAt(LocalDateTime refundRequestedAt) { this.refundRequestedAt = refundRequestedAt; }
+    public LocalDateTime getRefundSettledAt() { return refundSettledAt; }
+    public void setRefundSettledAt(LocalDateTime refundSettledAt) { this.refundSettledAt = refundSettledAt; }
+    public String getPinVerifiedBy() { return pinVerifiedBy; }
+    public void setPinVerifiedBy(String pinVerifiedBy) { this.pinVerifiedBy = pinVerifiedBy; }
+    public String getCancellationReason() { return cancellationReason; }
+    public void setCancellationReason(String cancellationReason) { this.cancellationReason = cancellationReason; }
 }

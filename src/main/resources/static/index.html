@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VOLTRA: power your journey</title>
+<title>VOLTRA — Smart EV Charging Network</title>
 <meta name="theme-color" content="#06111B">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%2306111B'/%3E%3Cpath d='M13 3 6 13.5h5L10 21l8-11h-5z' fill='%2312E58E'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
@@ -24,13 +24,13 @@
   </header>
   <div class="auth-grid">
     <section class="auth-left">
-      <span class="tagline"><i data-ico="bolt"></i>The Future is Electric</span>
+      <span class="tagline"><i data-ico="bolt"></i>India's Trusted P2P &amp; Commercial EV Grid</span>
       <h1>Powering the Future of <em>Clean Mobility</em></h1>
-      <p class="lead">Find, book and charge at trusted EV charging stations, owned by people, for people.</p>
+      <p class="lead">Discover verified home, commercial, and public EV chargers with transparent pricing, real-time slot protection, and secure UPI payments.</p>
       <ul class="feats">
-        <li><i data-ico="shield"></i><span>Secure<br>Payments (UPI)</span></li>
+        <li><i data-ico="shield"></i><span>Verified Hosts<br>&amp; UPI Payments</span></li>
         <li><i data-ico="leaf"></i><span>Greener<br>Tomorrow</span></li>
-        <li><i data-ico="bolt"></i><span>Real-Time<br>Availability</span></li>
+        <li><i data-ico="bolt"></i><span>Real-Time<br>Slot Protection</span></li>
       </ul>
       <div class="drive-badge"><i data-ico="leaf"></i><strong>Drive Green. Charge Smart.</strong></div>
     </section>
@@ -56,15 +56,9 @@
           <label>Password
             <span class="field"><i data-ico="lock"></i><input id="loginPass" type="password" placeholder="Enter your password" autocomplete="current-password" required><button type="button" class="eye" data-showpw="loginPass" data-ico="eye" aria-label="Show password"></button></span>
           </label>
-          <label class="remember"><input id="remember" type="checkbox" checked><span>Remember me</span></label>
+          <label class="remember"><input id="remember" type="checkbox" checked><span>Remember me on this device</span></label>
           <button class="btn primary wide big" type="submit">Sign In</button>
           <p class="switch">Don't have an account? <button type="button" class="link" data-act="toreg">Create Account</button></p>
-          <div id="demo" class="demo" hidden>
-            <span>Local demo accounts</span>
-            <button type="button" class="link" data-demo="driver@voltra.in|DriverPass123|DRIVER">Driver</button>
-            <button type="button" class="link" data-demo="host@voltra.in|HostPass123|HOST">Host</button>
-            <button type="button" class="link" data-demo="admin@voltra.in|AdminPass123|DRIVER">Admin</button>
-          </div>
         </form>
 
         <form id="registerForm" class="form" hidden novalidate>
@@ -121,28 +115,35 @@
 <dialog id="bookDlg"><form id="bookForm" class="form">
   <h2 id="bookTitle">Book a slot</h2>
   <p id="bookSub" class="mute"></p>
+  <div id="bookBusyBox" class="busy-box" hidden></div>
   <div class="two">
     <label>Start<input type="datetime-local" id="bookStart" required></label>
     <label>End<input type="datetime-local" id="bookEnd" required></label>
   </div>
-  <p id="bookEst" class="est"></p>
-  <div class="actions"><button type="button" class="btn ghost" data-close>Cancel</button><button class="btn primary" type="submit" id="bookGo">Continue to payment</button></div>
+  <div id="bookEst" class="est"></div>
+  <div class="actions"><button type="button" class="btn ghost" data-close>Cancel</button><button class="btn primary" type="submit" id="bookGo">Continue to UPI payment</button></div>
 </form></dialog>
 
 <dialog id="upiDlg"><form id="upiForm" class="form">
   <h2>Pay by UPI</h2>
   <p class="amount" id="upiAmount"></p>
-  <a id="upiLink" class="btn primary wide" href="#">Open UPI app</a>
+  <p id="upiNotice" class="mute"></p>
+  <div id="upiQrBox" class="qr-box"></div>
+  <div class="actions" style="justify-content:stretch">
+    <a id="upiLink" class="btn primary wide" href="#">Open UPI app</a>
+  </div>
   <dl class="kv">
     <dt>Pay to</dt><dd id="upiPayee"></dd>
     <dt>Reference</dt><dd id="upiRef"></dd>
+    <dt>Gateway</dt><dd id="upiProvider"></dd>
   </dl>
-  <label>UTR / transaction ID<input id="upiUtr" pattern="[A-Za-z0-9]{8,35}" minlength="8" maxlength="35" autocomplete="off" required><small>Find the 12-digit UTR in your UPI app after paying.</small></label>
-  <div class="actions"><button type="button" class="btn ghost" data-close>Close</button><button class="btn primary" type="submit" id="upiGo">Confirm payment</button></div>
+  <button type="button" class="btn wide" id="upiSyncBtn">Check Payment Status</button>
+  <label>UTR / Transaction ID (if already paid)<input id="upiUtr" pattern="[A-Za-z0-9]{12,35}" minlength="12" maxlength="35" autocomplete="off" placeholder="12-digit UTR from your UPI app"><small>Payments are verified independently via gateway or bank reconciliation before your PIN is issued.</small></label>
+  <div class="actions"><button type="button" class="btn ghost" data-close>Close</button><button class="btn primary" type="submit" id="upiGo">Submit UTR for verification</button></div>
 </form></dialog>
 
 <dialog id="pinDlg"><div class="form">
-  <h2 id="pinTitle">You're booked</h2>
+  <h2 id="pinTitle">Booking status</h2>
   <p id="pinNotice" class="mute"></p>
   <div id="pinBox" class="pin" hidden></div>
   <p id="pinExp" class="mute" hidden></p>
@@ -150,7 +151,7 @@
 </div></dialog>
 
 <dialog id="rateDlg"><form id="rateForm" class="form">
-  <h2>Rate your session</h2>
+  <h2>Rate your verified session</h2>
   <fieldset class="rate"><legend class="sr">Rating</legend>
     <label><input type="radio" name="rating" value="1"><span>1</span></label>
     <label><input type="radio" name="rating" value="2"><span>2</span></label>
@@ -159,15 +160,32 @@
     <label><input type="radio" name="rating" value="5" checked><span>5</span></label>
   </fieldset>
   <label>Comment<textarea id="rateText" rows="3" minlength="3" maxlength="500" required></textarea></label>
-  <div class="actions"><button type="button" class="btn ghost" data-close>Cancel</button><button class="btn primary" type="submit">Submit review</button></div>
+  <div class="actions"><button type="button" class="btn ghost" data-close>Cancel</button><button class="btn primary" type="submit">Submit verified review</button></div>
+</form></dialog>
+
+<dialog id="reportDlg"><form id="reportForm" class="form">
+  <h2>Report charger issue</h2>
+  <p id="reportTarget" class="mute"></p>
+  <label>Reason
+    <select id="reportReason" required>
+      <option value="Charger offline or broken">Charger offline or broken</option>
+      <option value="Wrong location or access blocked">Wrong location or access blocked</option>
+      <option value="Safety hazard">Safety hazard</option>
+      <option value="Host misconduct or refusal">Host misconduct or refusal</option>
+      <option value="Pricing or billing dispute">Pricing or billing dispute</option>
+    </select>
+  </label>
+  <label>Details<textarea id="reportDesc" rows="3" minlength="5" maxlength="500" required placeholder="Describe the issue clearly for VOLTRA Trust &amp; Safety review…"></textarea></label>
+  <div class="actions"><button type="button" class="btn ghost" data-close>Cancel</button><button class="btn primary" type="submit">Submit report</button></div>
 </form></dialog>
 
 <dialog id="stDlg"><form id="stForm" class="form">
-  <h2>Add a charger</h2>
+  <h2 id="stDlgTitle">Add a charger</h2>
+  <input type="hidden" id="stEditId">
   <label>Name<input id="stName" minlength="3" maxlength="120" required placeholder="Koramangala home charger"></label>
   <div class="two">
     <label>Type<select id="stCat"><option value="P2P_HOME">Home charger</option><option value="PRIVATE_COMMERCIAL">Commercial</option><option value="GOVT_PUBLIC">Public station</option></select></label>
-    <label>Connector<select id="stConn"><option>CCS2</option><option>Type 2</option><option>CHAdeMO</option><option>Bharat DC-001</option><option>Bharat AC-001</option></select></label>
+    <label>Connector<select id="stConn"><option>CCS2</option><option>Type 2 AC</option><option>CHAdeMO</option><option>Bharat DC-001</option><option>Bharat AC-001</option></select></label>
   </div>
   <label>Address<input id="stAddr" minlength="4" maxlength="220" required></label>
   <div class="two">
@@ -187,8 +205,20 @@
     <label>Price per hour (₹)<input id="stHr" type="number" min="10" max="5000" value="120" required></label>
     <label>Price per kWh (₹)<input id="stKwh" type="number" min="1" max="500" value="18" required></label>
   </div>
-  <p class="mute">New chargers appear in search after an admin verifies them.</p>
-  <div class="actions"><button type="button" class="btn ghost" data-close>Cancel</button><button class="btn primary" type="submit">Submit for review</button></div>
+  <label>Charger photo URL (optional)<input id="stPhoto" type="url" placeholder="https://… or leave blank for default charger image"></label>
+  <div class="two">
+    <label>Ownership proof type
+      <select id="stProofType">
+        <option value="ELECTRICITY_BILL">Electricity Bill</option>
+        <option value="PROPERTY_TAX">Property Tax Receipt</option>
+        <option value="SOCIETY_NOC">RWA / Society NOC</option>
+        <option value="COMMERCIAL_PERMIT">Commercial EV Permit</option>
+      </select>
+    </label>
+    <label>Document reference ID<input id="stProofRef" maxlength="120" placeholder="e.g. BESCOM-AC-9912" required></label>
+  </div>
+  <p class="mute" id="stVerifyNote">New chargers and critical edits require admin ownership verification before going live.</p>
+  <div class="actions"><button type="button" class="btn ghost" data-close>Cancel</button><button class="btn primary" type="submit" id="stSubmitBtn">Submit for verification</button></div>
 </form></dialog>
 
 <div id="toast" role="status" aria-live="polite"></div>

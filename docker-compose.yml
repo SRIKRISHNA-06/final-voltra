@@ -40,16 +40,18 @@ services:
     environment:
       DB_URL: jdbc:postgresql://postgres:5432/voltradb
       DB_USER: ${DB_USER:-voltra_user}
-      DB_PASSWORD: ${DB_PASSWORD:-voltra_pg_password_2026}
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD before starting production containers}
       REDIS_HOST: redis
       REDIS_PORT: 6379
-      JWT_SECRET: ${JWT_SECRET:-VoltraEnterprise256BitJwtSigningSecretKeyChangeInProd2026!}
-      RAZORPAY_KEY_ID: ${RAZORPAY_KEY_ID}
-      RAZORPAY_KEY_SECRET: ${RAZORPAY_KEY_SECRET}
-      RAZORPAY_WEBHOOK_SECRET: ${RAZORPAY_WEBHOOK_SECRET}
-      DEVICE_API_KEY: ${DEVICE_API_KEY:-voltra_esp32_ocpp_gateway_key_2026}
-      ADMIN_BOOTSTRAP_EMAIL: ${ADMIN_BOOTSTRAP_EMAIL:-admin@voltra.in}
-      ADMIN_BOOTSTRAP_PASSWORD: ${ADMIN_BOOTSTRAP_PASSWORD:-AdminPass123}
+      JWT_SECRET: ${JWT_SECRET:?Set a strong 256-bit JWT_SECRET}
+      CASHFREE_ENABLED: ${CASHFREE_ENABLED:-false}
+      CASHFREE_ENV: ${CASHFREE_ENV:-SANDBOX}
+      CASHFREE_CLIENT_ID: ${CASHFREE_CLIENT_ID:-}
+      CASHFREE_CLIENT_SECRET: ${CASHFREE_CLIENT_SECRET:-}
+      CASHFREE_WEBHOOK_SECRET: ${CASHFREE_WEBHOOK_SECRET:-}
+      DEVICE_API_KEY: ${DEVICE_API_KEY:-}
+      ADMIN_BOOTSTRAP_EMAIL: ${ADMIN_BOOTSTRAP_EMAIL:-}
+      ADMIN_BOOTSTRAP_PASSWORD: ${ADMIN_BOOTSTRAP_PASSWORD:-}
 
 volumes:
   voltra_pgdata:

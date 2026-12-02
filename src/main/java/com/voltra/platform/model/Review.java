@@ -32,6 +32,12 @@ public class Review {
     @Column(nullable = false)
     private LocalDateTime createdAt = LocalDateTime.now();
 
+    @Column(unique = true)
+    private Long bookingId;
+
+    @Column(nullable = false)
+    private Boolean verifiedSession = true;
+
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
     public ChargerStation getCharger() { return charger; }
@@ -48,4 +54,8 @@ public class Review {
     public void setComment(String comment) { this.comment = comment; }
     public LocalDateTime getCreatedAt() { return createdAt; }
     public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
+    public Long getBookingId() { return bookingId; }
+    public void setBookingId(Long bookingId) { this.bookingId = bookingId; }
+    public Boolean getVerifiedSession() { return verifiedSession; }
+    public void setVerifiedSession(Boolean verifiedSession) { this.verifiedSession = verifiedSession; }
 }

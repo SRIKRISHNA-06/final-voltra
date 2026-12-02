@@ -39,6 +39,10 @@ public class DataSeeder implements CommandLineRunner {
         host.setPhone("+91 99001 44556");
         host.setPayoutUpi("arvind.voltra@okicici");
         host.setBaseAddress("Indiranagar 2nd Stage, Bengaluru");
+        host.setKycStatus(KycStatus.VERIFIED);
+        host.setKycIdType("PAN");
+        host.setKycIdMasked("XXXX-XXXX-4821");
+        host.setKycNotes("Verified local dev host");
         host = userRepo.save(host);
 
         User driver = new User();
@@ -67,6 +71,10 @@ public class DataSeeder implements CommandLineRunner {
         s1.setTotalBays(1);
         s1.setOnline(true);
         s1.setApprovalStatus(StationApprovalStatus.APPROVED);
+        s1.setOwnershipProofType("ELECTRICITY_BILL");
+        s1.setOwnershipDocRef("BESCOM-BLR-1402");
+        s1.setOwnershipVerified(true);
+        s1.setPhotoUrl("/images/charger-home.svg");
         s1.setAverageRating(4.9);
         s1.setReviewCount(1);
         s1.setHost(host);
@@ -88,6 +96,10 @@ public class DataSeeder implements CommandLineRunner {
         s2.setTotalBays(4);
         s2.setOnline(true);
         s2.setApprovalStatus(StationApprovalStatus.APPROVED);
+        s2.setOwnershipProofType("GOVT_DISCOM_PERMIT");
+        s2.setOwnershipDocRef("BESCOM-PUB-09");
+        s2.setOwnershipVerified(true);
+        s2.setPhotoUrl("/images/charger-public.svg");
         s2.setAverageRating(4.7);
         s2.setReviewCount(0);
         s2.setHost(host);
@@ -109,6 +121,10 @@ public class DataSeeder implements CommandLineRunner {
         s3.setTotalBays(6);
         s3.setOnline(true);
         s3.setApprovalStatus(StationApprovalStatus.APPROVED);
+        s3.setOwnershipProofType("COMMERCIAL_PERMIT");
+        s3.setOwnershipDocRef("ZEON-BLR-882");
+        s3.setOwnershipVerified(true);
+        s3.setPhotoUrl("/images/charger-fast.svg");
         s3.setAverageRating(4.8);
         s3.setReviewCount(0);
         s3.setHost(host);

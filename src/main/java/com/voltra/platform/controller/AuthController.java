@@ -6,6 +6,7 @@ import com.voltra.platform.security.RateLimiterService;
 import com.voltra.platform.service.AuthService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -18,10 +19,14 @@ import java.util.Map;
 public class AuthController {
     private final AuthService authService;
     private final RateLimiterService rateLimiter;
+    private final boolean trustProxyHeaders;
 
-    public AuthController(AuthService authService, RateLimiterService rateLimiter) {
+    public AuthController(AuthService authService,
+                          RateLimiterService rateLimiter,
+                          @Value("${voltra.security.trust-proxy-headers:false}") boolean trustProxyHeaders) {
         this.authService = authService;
         this.rateLimiter = rateLimiter;
+        this.trustProxyHeaders = trustProxyHeaders;
     }
 
     @PostMapping("/register")
@@ -60,7 +65,12 @@ public class AuthController {
     }
 
     private String extractIp(HttpServletRequest req) {
-        String fwd = req.getHeader("X-Forwarded-For");
-        return (fwd != null && !fwd.isBlank()) ? fwd.split(",")[0].trim() : req.getRemoteAddr();
+        if (trustProxyHeaders) {
+            String fwd = req.getHeader("X-Forwarded-For");
+            if (fwd != null && !fwd.isBlank()) {
+                return fwd.split(",")[0].trim();
+            }
+        }
+        return req.getRemoteAddr();
     }
 }

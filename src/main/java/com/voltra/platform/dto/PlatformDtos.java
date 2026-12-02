@@ -44,6 +44,15 @@ public class PlatformDtos {
         public Integer totalBays = 1;
 
         public Boolean online = true;
+
+        @Size(max = 500)
+        public String photoUrl;
+
+        @Size(max = 40)
+        public String ownershipProofType;
+
+        @Size(max = 120)
+        public String ownershipDocRef;
     }
 
     public static class StationDto {
@@ -52,6 +61,7 @@ public class PlatformDtos {
         public String name;
         public String hostName;
         public String hostPhone;
+        public Boolean hostKycVerified;
         public String address;
         public String city;
         public Double latitude;
@@ -59,14 +69,20 @@ public class PlatformDtos {
         public StationCategory category;
         public String connectorType;
         public Double powerKw;
+        public String speedTier;
         public BigDecimal pricePerHour;
         public BigDecimal pricePerKwh;
         public Integer totalBays;
         public Integer availableBays;
         public Boolean online;
         public Boolean relayActive;
+        public Boolean suspended;
         public StationApprovalStatus approvalStatus;
         public Boolean verified;
+        public Boolean ownershipVerified;
+        public String ownershipProofType;
+        public String ownershipDocRef;
+        public String photoUrl;
         public Double averageRating;
         public Integer reviewCount;
         public String nextFreeTime;
@@ -90,12 +106,12 @@ public class PlatformDtos {
         public String upiVpa;
         public String upiPayeeName;
         public String upiUri;
+        public String pspProvider;
+        public String paymentSessionId;
+        public boolean gatewayConfigured;
         public BigDecimal amountInr;
         public String currency;
-        // Backward-compatible aliases
-        public String razorpayOrderId;
-        public String razorpayKeyId;
-        public long amountPaise;
+        public String paymentNotice;
     }
 
     public static class PaymentVerifyRequest {
@@ -104,13 +120,83 @@ public class PlatformDtos {
 
         public String upiTxnRef;
 
-        @Pattern(regexp = "^[A-Za-z0-9]{8,35}$", message = "Enter a valid 12-digit UPI UTR / Reference number")
+        @Pattern(regexp = "^[A-Za-z0-9]{12,35}$", message = "Enter a valid 12-35 character UPI UTR / Reference number")
         public String upiUtr;
+    }
 
-        // Backward-compatible fields
-        public String razorpayOrderId;
-        public String razorpayPaymentId;
-        public String razorpaySignature;
+    public static class PaymentSyncRequest {
+        @NotNull
+        public Long bookingId;
+    }
+
+    public static class AdminPaymentDecisionRequest {
+        @Size(min = 8, max = 80)
+        public String bankReferenceUtr;
+
+        @Size(max = 255)
+        public String reason;
+    }
+
+    public static class AdminPayoutDecisionRequest {
+        @Size(min = 6, max = 80)
+        public String settlementUtr;
+
+        @Size(max = 255)
+        public String reason;
+    }
+
+    public static class PaymentTransactionDto {
+        public Long id;
+        public Long bookingId;
+        public String chargerName;
+        public String driverName;
+        public Long driverId;
+        public Long hostId;
+        public String merchantOrderId;
+        public String pspOrderId;
+        public String pspPaymentId;
+        public String bankReferenceUtr;
+        public String claimedUtr;
+        public String expectedPayeeVpa;
+        public BigDecimal amount;
+        public String currency;
+        public PaymentTransactionStatus status;
+        public String pspProvider;
+        public String verificationSource;
+        public String failureReason;
+        public String upiIntentUri;
+        public LocalDateTime verifiedAt;
+        public LocalDateTime createdAt;
+    }
+
+    public static class LedgerEntryDto {
+        public Long id;
+        public Long bookingId;
+        public Long driverId;
+        public Long hostId;
+        public String gatewayOrderId;
+        public String gatewayPaymentId;
+        public String gatewayRefundId;
+        public BigDecimal grossAmount;
+        public BigDecimal platformFee;
+        public BigDecimal hostNetAmount;
+        public PaymentStatus status;
+        public String entryNote;
+        public LocalDateTime createdAt;
+    }
+
+    public static class HostPayoutDto {
+        public Long id;
+        public Long hostId;
+        public String hostName;
+        public BigDecimal amount;
+        public String payoutUpi;
+        public PayoutStatus status;
+        public String referenceCode;
+        public String settlementUtr;
+        public String rejectionReason;
+        public LocalDateTime requestedAt;
+        public LocalDateTime processedAt;
     }
 
     public static class OtpVerifyRequest {
@@ -170,9 +256,100 @@ public class PlatformDtos {
         public String razorpayOrderId;
         public String razorpayPaymentId;
         public String razorpayRefundId;
+        public RefundStatus refundStatus;
+        public String refundReference;
+        public LocalDateTime paymentVerifiedAt;
         public LocalDateTime otpExpiresAt;
         public Boolean otpActive;
         public Boolean reviewed;
+        public String hostPhone;
+        public String driverPhone;
+        public String contactProcedure;
+        public String pinVerifiedBy;
+        public String cancellationReason;
+        public String chargerPhotoUrl;
+    }
+
+    public static class SlotWindowDto {
+        public LocalDateTime startTime;
+        public LocalDateTime endTime;
+        public String statusLabel;
+    }
+
+    public static class CancelBookingRequest {
+        @Size(max = 255)
+        public String reason;
+    }
+
+    public static class ChargerReportRequest {
+        public Long bookingId;
+
+        @NotBlank @Size(min = 3, max = 60)
+        public String reason;
+
+        @NotBlank @Size(min = 5, max = 500)
+        public String description;
+    }
+
+    public static class ChargerReportDto {
+        public Long id;
+        public Long chargerId;
+        public String chargerName;
+        public Long reporterId;
+        public String reporterName;
+        public Long bookingId;
+        public String reason;
+        public String description;
+        public ReportStatus status;
+        public String adminNotes;
+        public LocalDateTime createdAt;
+        public LocalDateTime resolvedAt;
+    }
+
+    public static class AdminReportDecisionRequest {
+        @NotNull
+        public ReportStatus status;
+
+        @Size(max = 255)
+        public String adminNotes;
+
+        public Boolean suspendCharger = false;
+    }
+
+    public static class DeviceKeyIssuedResponse {
+        public Long chargerId;
+        public String deviceApiKey;
+        public String notice;
+    }
+
+    public static class IotVerifyPinRequest {
+        @NotNull
+        public Long chargerId;
+
+        @NotNull
+        public Long bookingId;
+
+        @NotBlank @Pattern(regexp = "^[0-9]{6}$")
+        public String otp;
+    }
+
+    public static class IotStopRequest {
+        @NotNull
+        public Long chargerId;
+
+        @NotNull
+        public Long bookingId;
+
+        @DecimalMin("0.0")
+        public Double meterEndKwh;
+    }
+
+    public static class IotChargerStatusResponse {
+        public Long chargerId;
+        public Boolean online;
+        public Boolean relayActive;
+        public Long activeBookingId;
+        public String simulationNotice;
     }
 
     public static class HostEarningsSummaryDto {
@@ -181,8 +358,8 @@ public class PlatformDtos {
         public BigDecimal totalCommissionPaid;
         public BigDecimal totalNetEarned;
         public String payoutUpi;
-        public List<LedgerEntry> ledgerEntries;
-        public List<HostPayout> payouts;
+        public List<LedgerEntryDto> ledgerEntries;
+        public List<HostPayoutDto> payouts;
     }
 
     public static class PayoutRequestDto {
@@ -210,6 +387,7 @@ public class PlatformDtos {
         public String vehicleModel;
         public Integer rating;
         public String comment;
+        public Boolean verifiedSession;
         public LocalDateTime createdAt;
     }
 }

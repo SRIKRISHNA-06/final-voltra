@@ -73,6 +73,24 @@ public class ChargerStation {
     @JoinColumn(name = "host_id", nullable = false)
     private User host;
 
+    @Column(length = 500)
+    private String photoUrl;
+
+    @Column(length = 40)
+    private String ownershipProofType;
+
+    @Column(length = 120)
+    private String ownershipDocRef;
+
+    @Column(nullable = false)
+    private Boolean ownershipVerified = false;
+
+    @Column(length = 128)
+    private String deviceApiKeyHash;
+
+    @Column(nullable = false)
+    private Boolean suspended = false;
+
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
     public String getName() { return name; }
@@ -115,4 +133,16 @@ public class ChargerStation {
     public void setBookedSlotsPreview(String bookedSlotsPreview) { this.bookedSlotsPreview = bookedSlotsPreview; }
     public User getHost() { return host; }
     public void setHost(User host) { this.host = host; }
+    public String getPhotoUrl() { return photoUrl; }
+    public void setPhotoUrl(String photoUrl) { this.photoUrl = photoUrl; }
+    public String getOwnershipProofType() { return ownershipProofType; }
+    public void setOwnershipProofType(String ownershipProofType) { this.ownershipProofType = ownershipProofType; }
+    public String getOwnershipDocRef() { return ownershipDocRef; }
+    public void setOwnershipDocRef(String ownershipDocRef) { this.ownershipDocRef = ownershipDocRef; }
+    public Boolean getOwnershipVerified() { return ownershipVerified; }
+    public void setOwnershipVerified(Boolean ownershipVerified) { this.ownershipVerified = ownershipVerified; }
+    public String getDeviceApiKeyHash() { return deviceApiKeyHash; }
+    public void setDeviceApiKeyHash(String deviceApiKeyHash) { this.deviceApiKeyHash = deviceApiKeyHash; }
+    public Boolean getSuspended() { return suspended; }
+    public void setSuspended(Boolean suspended) { this.suspended = suspended; }
 }

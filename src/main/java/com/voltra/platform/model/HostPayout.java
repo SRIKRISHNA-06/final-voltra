@@ -1,5 +1,6 @@
 package com.voltra.platform.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -11,6 +12,7 @@ public class HostPayout {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @JsonIgnore
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "host_id", nullable = false)
     private User host;
@@ -34,6 +36,15 @@ public class HostPayout {
     @Column
     private LocalDateTime processedAt;
 
+    @Column(length = 80)
+    private String settlementUtr;
+
+    @Column(length = 255)
+    private String rejectionReason;
+
+    @Column
+    private Long reviewedByAdminId;
+
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
     public User getHost() { return host; }
@@ -50,4 +61,10 @@ public class HostPayout {
     public void setRequestedAt(LocalDateTime requestedAt) { this.requestedAt = requestedAt; }
     public LocalDateTime getProcessedAt() { return processedAt; }
     public void setProcessedAt(LocalDateTime processedAt) { this.processedAt = processedAt; }
+    public String getSettlementUtr() { return settlementUtr; }
+    public void setSettlementUtr(String settlementUtr) { this.settlementUtr = settlementUtr; }
+    public String getRejectionReason() { return rejectionReason; }
+    public void setRejectionReason(String rejectionReason) { this.rejectionReason = rejectionReason; }
+    public Long getReviewedByAdminId() { return reviewedByAdminId; }
+    public void setReviewedByAdminId(Long reviewedByAdminId) { this.reviewedByAdminId = reviewedByAdminId; }
 }

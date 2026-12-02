@@ -47,6 +47,28 @@ public class User {
     @Column(nullable = false)
     private LocalDateTime createdAt = LocalDateTime.now();
 
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 30)
+    private KycStatus kycStatus = KycStatus.UNVERIFIED;
+
+    @Column(length = 40)
+    private String kycIdType;
+
+    @Column(length = 40)
+    private String kycIdMasked;
+
+    @Column(length = 255)
+    private String kycNotes;
+
+    @Column
+    private LocalDateTime kycSubmittedAt;
+
+    @Column
+    private LocalDateTime kycVerifiedAt;
+
+    @Column(nullable = false)
+    private Boolean suspended = false;
+
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
     public String getFullName() { return fullName; }
@@ -71,4 +93,18 @@ public class User {
     public void setWalletBalance(BigDecimal walletBalance) { this.walletBalance = walletBalance; }
     public LocalDateTime getCreatedAt() { return createdAt; }
     public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
+    public KycStatus getKycStatus() { return kycStatus; }
+    public void setKycStatus(KycStatus kycStatus) { this.kycStatus = kycStatus; }
+    public String getKycIdType() { return kycIdType; }
+    public void setKycIdType(String kycIdType) { this.kycIdType = kycIdType; }
+    public String getKycIdMasked() { return kycIdMasked; }
+    public void setKycIdMasked(String kycIdMasked) { this.kycIdMasked = kycIdMasked; }
+    public String getKycNotes() { return kycNotes; }
+    public void setKycNotes(String kycNotes) { this.kycNotes = kycNotes; }
+    public LocalDateTime getKycSubmittedAt() { return kycSubmittedAt; }
+    public void setKycSubmittedAt(LocalDateTime kycSubmittedAt) { this.kycSubmittedAt = kycSubmittedAt; }
+    public LocalDateTime getKycVerifiedAt() { return kycVerifiedAt; }
+    public void setKycVerifiedAt(LocalDateTime kycVerifiedAt) { this.kycVerifiedAt = kycVerifiedAt; }
+    public Boolean getSuspended() { return suspended; }
+    public void setSuspended(Boolean suspended) { this.suspended = suspended; }
 }

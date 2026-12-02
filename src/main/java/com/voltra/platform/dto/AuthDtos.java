@@ -92,5 +92,21 @@ public class AuthDtos {
         public String payoutUpi;
         public String baseAddress;
         public BigDecimal walletBalance;
+        public String kycStatus;
+        public String kycIdType;
+        public String kycIdMasked;
+        public String kycNotes;
+        public Boolean suspended;
+    }
+
+    public static class KycSubmissionRequest {
+        @NotBlank @Size(max = 40)
+        public String idType;
+
+        @NotBlank @Size(min = 6, max = 40)
+        public String idNumber;
+
+        @Size(max = 255)
+        public String notes;
     }
 }

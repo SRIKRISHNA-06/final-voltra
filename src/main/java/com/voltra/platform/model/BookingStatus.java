@@ -1,4 +1,5 @@
 package com.voltra.platform.model;
+
 public enum BookingStatus {
     PENDING_PAYMENT,
     PENDING_APPROVAL,
@@ -7,5 +8,6 @@ public enum BookingStatus {
     COMPLETED,
     REJECTED,
     CANCELLED,
-    EXPIRED
+    EXPIRED,
+    NO_SHOW
 }

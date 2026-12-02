@@ -24,4 +24,8 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
                                   @Param("activeStatuses") List<BookingStatus> activeStatuses);
 
     List<Booking> findByStatusAndCreatedAtBefore(BookingStatus status, LocalDateTime cutoff);
+    List<Booking> findByChargerHostIdAndStatus(Long hostId, BookingStatus status);
+    List<Booking> findByStatusAndEndTimeBefore(BookingStatus status, LocalDateTime cutoff);
+    List<Booking> findByChargerIdAndStatusInAndEndTimeAfterOrderByStartTimeAsc(
+            Long chargerId, List<BookingStatus> statuses, LocalDateTime afterTime);
 }

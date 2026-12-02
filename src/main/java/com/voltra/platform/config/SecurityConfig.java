@@ -46,7 +46,7 @@ public class SecurityConfig {
         CorsConfiguration cfg = new CorsConfiguration();
         cfg.setAllowedOrigins(allowedOrigins);
         cfg.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
-        cfg.setAllowedHeaders(List.of("Authorization", "Content-Type", "X-Device-Api-Key", "X-Razorpay-Signature"));
+        cfg.setAllowedHeaders(List.of("Authorization", "Content-Type", "X-Device-Api-Key", "x-webhook-timestamp", "x-webhook-signature"));
         cfg.setAllowCredentials(true);
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/**", cfg);
@@ -66,11 +66,11 @@ public class SecurityConfig {
                 .referrerPolicy(ref -> ref.policy(ReferrerPolicyHeaderWriter.ReferrerPolicy.STRICT_ORIGIN_WHEN_CROSS_ORIGIN))
                 .contentSecurityPolicy(csp -> csp.policyDirectives(
                         "default-src 'self'; " +
-                        "script-src 'self' 'unsafe-inline' https://unpkg.com https://checkout.razorpay.com https://cdn.jsdelivr.net; " +
+                        "script-src 'self' https://unpkg.com; " +
                         "style-src 'self' 'unsafe-inline' https://unpkg.com; " +
-                        "img-src 'self' data: https://*.tile.openstreetmap.org https://unpkg.com; " +
-                        "connect-src 'self' https://nominatim.openstreetmap.org https://api.razorpay.com; " +
-                        "frame-src https://api.razorpay.com;"
+                        "img-src 'self' data: https://*.tile.openstreetmap.org https://unpkg.com https:; " +
+                        "connect-src 'self' https://nominatim.openstreetmap.org; " +
+                        "frame-src 'none';"
                 ))
             )
             .exceptionHandling(ex -> ex
@@ -88,8 +88,8 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/", "/index.html", "/styles.css", "/app.js", "/favicon.ico", "/images/**").permitAll()
                 .requestMatchers("/api/auth/login", "/api/auth/register").permitAll()
-                .requestMatchers("/api/payments/webhook", "/api/iot/meter").permitAll()
-                .requestMatchers(HttpMethod.GET, "/api/chargers", "/api/chargers/*/reviews").permitAll()
+                .requestMatchers("/api/payments/upi/webhook", "/api/iot/**").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/chargers", "/api/chargers/*/reviews", "/api/chargers/*/slots").permitAll()
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
                 .requestMatchers("/api/host/**").hasRole("HOST")
                 .requestMatchers("/api/driver/**").hasRole("DRIVER")

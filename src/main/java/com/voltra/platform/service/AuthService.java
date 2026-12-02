@@ -8,6 +8,7 @@ import com.voltra.platform.security.InputSanitizer;
 import com.voltra.platform.security.JwtService;
 import com.voltra.platform.security.TokenBlacklistService;
 import io.jsonwebtoken.Claims;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -66,6 +67,9 @@ public class AuthService {
         if (!passwordEncoder.matches(req.password, user.getPasswordHash())) {
             throw new IllegalArgumentException("Invalid email or password.");
         }
+        if (Boolean.TRUE.equals(user.getSuspended())) {
+            throw new AccessDeniedException("This account has been suspended. Please contact VOLTRA support.");
+        }
 
         String token = jwtService.generateToken(user);
         return new AuthResponse(token, jwtService.getExpirationMs(), toDto(user));
@@ -106,6 +110,11 @@ public class AuthService {
         dto.payoutUpi = u.getPayoutUpi();
         dto.baseAddress = u.getBaseAddress();
         dto.walletBalance = u.getWalletBalance();
+        dto.kycStatus = u.getKycStatus() != null ? u.getKycStatus().name() : "UNVERIFIED";
+        dto.kycIdType = u.getKycIdType();
+        dto.kycIdMasked = u.getKycIdMasked();
+        dto.kycNotes = u.getKycNotes();
+        dto.suspended = Boolean.TRUE.equals(u.getSuspended());
         return dto;
     }
 }

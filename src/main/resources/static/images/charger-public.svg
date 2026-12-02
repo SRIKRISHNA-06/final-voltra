@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#071923"/><stop offset="1" stop-color="#113430"/></linearGradient>
+  </defs>
+  <rect width="320" height="200" rx="16" fill="url(#bg)"/>
+  <path d="M40 52h240l-16 18H56z" fill="#0F3A3D" stroke="#12E58E" stroke-width="2"/>
+  <rect x="82" y="70" width="12" height="94" fill="#174954"/>
+  <rect x="226" y="70" width="12" height="94" fill="#174954"/>
+  <rect x="128" y="84" width="64" height="80" rx="8" fill="#071D26" stroke="#12E58E" stroke-width="2"/>
+  <path d="M162 96l-10 16h8l-3 14 12-18h-8z" fill="#12E58E"/>
+  <path d="M24 164h272" stroke="#1D5662" stroke-width="3"/>
+  <text x="24" y="32" fill="#12E58E" font-family="system-ui,sans-serif" font-size="13" font-weight="700">PUBLIC EV PLAZA</text>
+</svg>

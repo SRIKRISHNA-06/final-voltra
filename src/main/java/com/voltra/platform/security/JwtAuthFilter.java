@@ -37,13 +37,13 @@ public class JwtAuthFilter extends OncePerRequestFilter {
         String authHeader = request.getHeader("Authorization");
         if (authHeader != null && authHeader.startsWith("Bearer ")) {
             String token = authHeader.substring(7).trim();
-            if (!token.isEmpty() && !blacklistService.isRevoked(token)) {
-                try {
+            try {
+                if (!token.isEmpty() && !blacklistService.isRevoked(token)) {
                     Claims claims = jwtService.parseClaims(token);
                     String email = claims.getSubject();
                     if (email != null && SecurityContextHolder.getContext().getAuthentication() == null) {
                         User user = userRepository.findByEmailIgnoreCase(email).orElse(null);
-                        if (user != null) {
+                        if (user != null && !Boolean.TRUE.equals(user.getSuspended())) {
                             var auth = new UsernamePasswordAuthenticationToken(
                                     user,
                                     null,
@@ -52,9 +52,9 @@ public class JwtAuthFilter extends OncePerRequestFilter {
                             SecurityContextHolder.getContext().setAuthentication(auth);
                         }
                     }
-                } catch (Exception ignored) {
-                    SecurityContextHolder.clearContext();
                 }
+            } catch (Exception ignored) {
+                SecurityContextHolder.clearContext();
             }
         }
         filterChain.doFilter(request, response);
